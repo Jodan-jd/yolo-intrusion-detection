@@ -38,8 +38,8 @@ EXTREME_BEND_DISTANCE = 60         # nose below hips (extreme bending)
 KNEE_RAISE_HEIGHT = 50             # px - knee raised ABOVE hip (kicking motion)
 
 # Relative thresholds (as fraction of body height) – used together with absolute thresholds
-HAND_RAISE_DISTANCE_RATIO = 0.10   # 15% of body height above shoulder
-KNEE_RAISE_HEIGHT_RATIO = 0.15     # 25% of body height above hip
+HAND_RAISE_DISTANCE_RATIO = 0.10   # 10% of body height above shoulder
+KNEE_RAISE_HEIGHT_RATIO = 0.15     # 15% of body height above hip
 
 # Behavior weights
 HAND_RAISE_WEIGHT = 0.80           # Strong indicator
@@ -883,9 +883,9 @@ if __name__ == "__main__":
         print("ZONE-BASED INTRUSION DETECTION + BEHAVIOR ANALYSIS (DUAL-MODE)")
         print("=" * 70)
         print("\nUsage:")
-        print("  python final_dualmode.py <video_path>")
+        print("  python src/Yolo_intrusion_detection.py <video_path>")
         print("\nExample:")
-        print("  python final_dualmode.py test_video.mp4")
+        print("  python src/Yolo_intrusion_detection.py test_video.mp4")
         print("\nFeatures:")
         print("  • Zone-based intrusion detection")
         print("  • Pose-based behavior scoring (knee raise, crouch, wide stance, extreme bend)")
