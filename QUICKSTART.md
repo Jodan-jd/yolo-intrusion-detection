@@ -1,70 +1,64 @@
-# Quick Start (10 minutes)
+# Quick start
 
-## 1) Setup
+Use Python 3.10+ and a desktop environment supporting OpenCV windows. Run from the repository root. Supply your own video file; demonstration videos are not bundled.
 
-### Windows (PowerShell)
-```powershell
+## Install
+
+```bash
 python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
-pip install --upgrade pip
-pip install ultralytics opencv-python numpy psutil
 ```
 
-### macOS/Linux
+macOS/Linux:
+
 ```bash
-python3 -m venv .venv
 source .venv/bin/activate
-pip install --upgrade pip
-pip install ultralytics opencv-python numpy psutil
 ```
 
----
-
-## 2) Run
-
-### Option A: Webcam
 ```bash
-python final_updated_moderate.py
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-### Option B: Video file
+## Run and calibrate
+
 ```bash
-python final_updated_moderate.py path/to/video.mp4
+python src/Yolo_intrusion_detection.py "path/to/video.mp4"
 ```
 
-Controls:
-- **Q** quit
-- **S** save screenshot
+First use downloads `yolo11n.pt` and `yolo11n-pose.pt`. The script attempts YOLOv8 fallbacks on loading errors. If pose loading fails entirely, it can continue without behavioral analysis. Check console messages before interpreting results.
 
-Outputs:
-- `intrusion_report.json`
-- optional `alert_frame_*.jpg`
+Enter **y** at the zone prompt:
 
----
+1. Click at least three polygon corners on the first frame.
+2. Press **r** to save a restricted zone or **m** for a monitored zone.
+3. Repeat for more zones. **C** clears the current points.
+4. Press **Q** to finish and start detection.
 
-## 3) Tune zones (most important)
+Zone membership uses bounding-box centers. Interactive zones apply only to the current run. To persist them, edit `DEFAULT_ZONES` in `src/Yolo_intrusion_detection.py`, including name, polygon, type, and BGR color.
 
-Open `final_updated_moderate.py` → edit `DEFAULT_ZONES` polygons.
+Entering **n**, or finishing without saving zones, uses example polygons. Calibrate them for your scene and resolution.
 
-Rule of thumb:
-- Restricted zones should tightly match the actual “no-entry” area.
-- Monitored zones should match “watch-only” areas.
+The entry point takes a positional video path. Webcam startup and named options such as `--video`, `--confidence`, or `--fps-target` are not implemented.
 
----
+## Review outputs
 
-## 4) Baseline comparison (zone-only)
+- **Q:** stop and generate the report.
+- **S:** save the current annotated frame at any severity.
+- `intrusion_report.json`: configuration, frame-level alerts, and performance, saved in the working directory.
+- `alert_frame_*.jpg`: screenshots saved in the working directory.
 
-To reproduce a baseline run:
-```python
-ENABLE_BEHAVIOR_ANALYSIS = False
-```
+Copy or rename the report before another run; it is overwritten. Alert counts represent person-zone-frame violations, not distinct intrusion events.
 
-Then rerun and compare counts/severity in `intrusion_report.json`.
+## Compare zone-only mode
 
----
+Set `ENABLE_BEHAVIOR_ANALYSIS = False` in the source. Rerun the same video with identical zones and preserve each report separately. This disables frame-level pose scoring, but initialization still loads models.
 
-## 5) Common issues
+Compare severity distributions. Accuracy and false-alert measurements require independent ground-truth labels; see [Evaluation notes](docs/EVALUATION.md).
 
-- **Model download fails**: ensure internet access the first time (Ultralytics downloads weights).
-- **Black window / no frames**: try a different camera index (0,1,2) or use a video file.
-- **Slow FPS**: reduce input resolution, or use a smaller model variant if available on your machine.
+For help, see [Troubleshooting](TROUBLESHOOTING.md).
